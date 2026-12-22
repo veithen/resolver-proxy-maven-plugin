@@ -26,9 +26,6 @@
     <profiles>
         <profile>
             <id>resolver-proxy</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
             <repositories>
                 <repository>
                     <id>resolver-proxy</id>
@@ -59,6 +56,14 @@
             </pluginRepositories>
         </profile>
     </profiles>
+    <!-- Don't use activeByDefault here: Maven only adds the repositories from
+         settings profiles to the session's ProjectBuildingRequest if the
+         profiles are listed in activeProfiles. If the invoked build itself
+         uses this plugin, then the nested proxy resolves artifacts from those
+         repositories and would otherwise be unable to resolve snapshots. -->
+    <activeProfiles>
+        <activeProfile>resolver-proxy</activeProfile>
+    </activeProfiles>
     <!-- Make sure that all requests go to the proxy, even if the invoked POM
          has dependencies that declare additional repositories. -->
     <mirrors>
