@@ -17,14 +17,9 @@
  * limitations under the License.
  * #L%
  */
-import java.io.*;
-
-BufferedReader in = new BufferedReader(new InputStreamReader(new FileInputStream(new File(basedir, "build.log")), "utf-8"));
-String line;
-while ((line = in.readLine()) != null) {
-    if (line.contains("[WARNING]")) {
-        System.out.println("Found warning: " + line);
-        return false;
-    }
+def warning = new File(basedir, "build.log").readLines("UTF-8").find { it.contains("[WARNING]") }
+if (warning != null) {
+    println "Found warning: " + warning
+    return false
 }
-in.close();
+return true
