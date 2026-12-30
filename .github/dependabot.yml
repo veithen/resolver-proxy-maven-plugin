@@ -17,10 +17,6 @@ updates:
     schedule:
       interval: "daily"
   - package-ecosystem: "maven"
-    directory: "/src/it/reactor/hello-world-maven-plugin"
-    schedule:
-      interval: "daily"
-  - package-ecosystem: "maven"
     directory: "/src/it/version-range"
     schedule:
       interval: "daily"
